@@ -212,4 +212,4 @@ pi 的取舍在代码里有证据：
 
 ---
 
-[← 上一篇：150 行循环](./01-core-loop.md) · [目录](./README.md) · [下一篇：上下文、压缩与历史 →](./03-context-and-history.md)
+[← 上一篇：150 行循环](./01-core-loop.md) · [目录](../README.md) · [下一篇：上下文、压缩与历史 →](./03-context-and-history.md)
