@@ -4,7 +4,7 @@
 
 用一个约 150 行、零依赖的 Node.js agent 作为解剖起点，对照 ThinkRail（基于 pi 引擎）与 VS Code Copilot 的源码实现，逐层拆开 agent 的：
 
-**循环 → 验收 → 上下文 → 存储 → 沙箱 → 元数据 → 编排 → 通信 → 结束条件 → 整体结构 → 记忆与提示词缓存 → llmwiki**
+**循环 → 验收 → 上下文 → 存储 → 沙箱 → 元数据 → 编排 → 通信 → 结束条件 → 整体结构 → 记忆与提示词缓存 → llmwiki → llmwiki 数据库引擎草案**
 
 每一篇都尽量做到三件事：
 
@@ -38,8 +38,10 @@
 20. 怎么判断模型的输出流结束了？
 21. 有llmwiki机制吗？
 22. 如果做成云端agent,应该怎么改造
+23. 引擎如果不做关系，那我觉得就过分了——不存正文、不做检索、不建图索引，那引擎还剩下什么？它算什么？
+24. 我想像发明图数据库一样发明 llmwiki 数据库引擎
 
-> 注：第 6 条（记忆）见 [11](./docs/11-memory-and-prompt-cache.md)；第 21 条（llmwiki）见 [12](./docs/12-llmwiki.md)；其余问题在下面各篇中有对应。
+> 注：第 6 条（记忆）见 [11](./docs/11-memory-and-prompt-cache.md)；第 21 条（llmwiki）见 [12](./docs/12-llmwiki.md)；第 23–24 条（引擎）见 [13](./docs/13-llmwiki-engine-draft.md)；其余问题在下面各篇中有对应。
 
 ## 证据标记约定
 
@@ -91,6 +93,7 @@ for (let turn = 1; turn <= MAX_TURNS; turn++) {
 | [10](./docs/10-anatomy.md) | agent 的五脏六腑与设计清单 | 除了循环还有哪些构件？怎么判断该加什么？ | 速度 + 边界 + 状态 = 三张判据表 |
 | [11](./docs/11-memory-and-prompt-cache.md) | 记忆与提示词缓存 | 记忆怎么进上下文？改上下文会不会毁缓存？ | 四层记忆；注入靠 PromptElement 首轮冻结，不是工具调用；断点 + 历史冻结保前缀 |
 | [12](./docs/12-llmwiki.md) | llmwiki：模式、引擎与企业级方案 | 两家有 llmwiki 吗？企业级缺什么？该造引擎吗？ | 两家都没内置；缺的是编译与写入治理层；PG 起步 + 自研 changeset，不自造存储格式 |
+| [13](./docs/13-llmwiki-engine-draft.md) | llmwiki 数据库引擎草案 | 引擎不做关系就过分了？怎样像发明图数据库一样发明它？ | 页/源/有类型的边/changeset/治理状态是一等公民；原生操作 propose→apply；真相层外置，引擎不调 LLM |
 
 ## 术语速查
 
