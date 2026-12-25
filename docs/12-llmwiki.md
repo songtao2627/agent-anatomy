@@ -200,6 +200,8 @@
 
 要造的是**编译与写入引擎**，切口最小、价值最集中的是一个事务接口：**`propose(changeset) → approve → apply`**——独立于 UI、独立于具体 agent，PG 单库就能跑，MCP 客户端（Claude / Copilot / pi）和 Web 都能接。
 
+> 本节是「造什么」的最小切口；[13](./13-llmwiki-engine-draft.md) 把它放到「llmwiki 数据库」这个新类别下重新定义——数据模型、原生操作、不变量与起步路线。
+
 | 必须自己规定 | 内容 |
 |---|---|
 | **changeset 数据模型** | 一次 ingest = "页面增删改 + index/log 同步 + 边变更 + 引用变更"的原子包 |
@@ -298,4 +300,4 @@ RETURN old.title, old.updated_at
 
 ---
 
-[← 上一篇：记忆与提示词缓存](./11-memory-and-prompt-cache.md) · [目录](../README.md) · 系列（本版）完结
+[← 上一篇：记忆与提示词缓存](./11-memory-and-prompt-cache.md) · [目录](../README.md) · [下一篇：llmwiki 数据库引擎草案 →](./13-llmwiki-engine-draft.md)
