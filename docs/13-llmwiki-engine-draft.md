@@ -208,6 +208,20 @@ return  p.title, q.title, edge.provenance
 | 5 | revert 粒度：整包 vs 按 op 选 | 先整包（语义最干净） |
 | 6 | 多租户：每租户一库 vs RLS | PG 适配器用 RLS；git 适配器用仓库隔离 |
 
+## 11. 附录：原会话草案 v0.1 的要点
+
+本篇是整理稿；原会话里第一次「出草案」给出的 v0.1 有几个本篇未展开的独有主张，列在这里备忘【查】：
+
+- **六种对象**：`source`（内容寻址 hash，永久只写，不可删） / `page`（有类型：entity / concept / topic / answer / summary） / **`revision`（page 的不可变快照，引擎真正的存储单元）** / `relation` / **`citation`（一等对象，锚到 `sourceId#anchor`，由引擎校验）** / `changeset`。
+- **读永远读某个 revision**；page 只是「最新 revision」的句柄——没有「当前文件」这个概念。
+- **`index` / `log` 是投影视图**：由引擎在 apply 时从对象推导，不再需要人工维护。
+- **操作代数**：`PROPOSE`（只校验出 diff + plan，不落库）/ `APPLY` / `REVERT`（生成反向 changeset 再 APPLY，永不删历史）/ `QUERY` / `LINT`（返回 Finding，可被 PROPOSE 消费成修复 changeset）。
+- **查询语言带时间语义**：GQL/Cypher 风格 + `AS OF 2026-03-01`——「当时我们相信什么」是查询参数，git 看得了文件历史，看不了「当时的图」。
+- **八条不变量**：Source immutability / Atomic changeset / Optimistic concurrency / Provenance integrity / Visibility gate / Reversibility / Supersession duality / No model in critical path。
+- **canonical store 才是数据模型**，`markdown + git` 只是它的序列化导出（类比：磁盘页布局 ≠ 逻辑模型）。
+- **v0.1 最小范围**：单仓、SQLite canonical store、markdown 投影、`propose / apply / revert` 三个命令，验收三条（并发 ingest 拒后者 / 撤销 source 全反演 / 3 个 changeset 之前能 `AS OF` 拿到当时的图）。
+- **v0.2 待定**：citation 锚到段落还是句子；schema 用什么表达（JSON Schema / DSL / 内建+扩展）；review 归属（单人还是按页面/命名空间分级授权）。
+
 ---
 
-[← 上一篇：llmwiki：模式、引擎与企业级方案](./12-llmwiki.md) · [目录](../README.md) · 系列（本版）完结
+[← 上一篇：llmwiki：模式、引擎与企业级方案](./12-llmwiki.md) · [目录](../README.md) · [下一篇：checkpoint →](./14-checkpoints.md)
