@@ -462,4 +462,4 @@ loop:
 
 ---
 
-[← 上一篇：计划、子代理与 DAG](./07-planning-and-orchestration.md) · [目录](./README.md) · [下一篇：结束条件与流式 →](./09-ending-and-streaming.md)
+[← 上一篇：计划、子代理与 DAG](./07-planning-and-orchestration.md) · [目录](../README.md) · [下一篇：结束条件与流式 →](./09-ending-and-streaming.md)
