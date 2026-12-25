@@ -269,4 +269,4 @@ flowchart TB
 
 ---
 
-[← 上一篇：元数据与幂等](./06-metadata-and-idempotency.md) · [目录](./README.md) · [下一篇：协议、IPC、hook 与唤醒 →](./08-communication-and-wakeups.md)
+[← 上一篇：元数据与幂等](./06-metadata-and-idempotency.md) · [目录](../README.md) · [下一篇：协议、IPC、hook 与唤醒 →](./08-communication-and-wakeups.md)
