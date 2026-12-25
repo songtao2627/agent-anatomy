@@ -190,4 +190,4 @@ flowchart TB
 
 ---
 
-[← 上一篇：结束条件与流式](./09-ending-and-streaming.md) · [目录](./README.md) · [下一篇：记忆与提示词缓存 →](./11-memory-and-prompt-cache.md)
+[← 上一篇：结束条件与流式](./09-ending-and-streaming.md) · [目录](../README.md) · [下一篇：记忆与提示词缓存 →](./11-memory-and-prompt-cache.md)
