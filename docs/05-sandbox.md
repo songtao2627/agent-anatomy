@@ -196,4 +196,4 @@ Measure-Command { docker start -a ... }
 
 ---
 
-[← 上一篇：会话存储与检索](./04-storage-and-search.md) · [目录](./README.md) · [下一篇：元数据与幂等 →](./06-metadata-and-idempotency.md)
+[← 上一篇：会话存储与检索](./04-storage-and-search.md) · [目录](../README.md) · [下一篇：元数据与幂等 →](./06-metadata-and-idempotency.md)
