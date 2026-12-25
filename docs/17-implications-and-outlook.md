@@ -92,4 +92,4 @@ pi 的扩展能挂 `before_agent_start` 的命名 section、能注册工具、�
 
 ---
 
-[← 上一篇：harness 分层：七层与三条横向件](./16-harness-layers.md) · [目录](../README.md) · 系列（本版）完结
+[← 上一篇：harness 分层：七层与三条横向件](./16-harness-layers.md) · [目录](../README.md) · [下一篇：与微软 AI Agents for Beginners 的分工对照 →](./18-microsoft-course-comparison.md)
