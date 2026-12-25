@@ -181,4 +181,4 @@ Copilot 已给出混合参考：本地 SQLite 缓存 + 云端 `chronicle` 事件
 
 ---
 
-[← 上一篇：上下文、压缩与会话历史](./03-context-and-history.md) · [目录](./README.md) · [下一篇：沙箱与隔离 →](./05-sandbox.md)
+[← 上一篇：上下文、压缩与会话历史](./03-context-and-history.md) · [目录](../README.md) · [下一篇：沙箱与隔离 →](./05-sandbox.md)
