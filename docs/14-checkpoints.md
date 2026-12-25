@@ -220,6 +220,25 @@ gpgsig -----BEGIN PGP SIGNATURE-----
 
 **为什么 ThinkRail 只拿 tree**：`snapshotWorktree` 只跑 `git write-tree`、**不 `commit-tree`**——不动 HEAD / index / reflog（用户历史零污染）；不需要 author / message / 签名（一个 turn 拍两张，很快）；任意两张 tree 直接 `git diff`；代价是悬空 tree 会被 gc 清掉，所以 SPEC 里写了「很老的 turn 可能 `UNKNOWN_COMMIT`，退回 All changes」。
 
+### 三个层次与几个连带事实
+
+```
+tag ──▶ commit ──▶ tree ──▶ tree ──▶ blob
+                   (根)    (子目录)  (文件内容)
+```
+
+- **对象层（最底层）**：`blob` 与 `tree` 表示「内容」，**没有历史**，oid 由内容决定。
+- **历史层**：`commit` 位于内容之上，把「某个根 tree + 用来串联历史的父边 + 元数据」打包。
+- **命名层**：`branch / ref` 指向 commit；`reflog / HEAD` 记录指向的变迁。
+
+| 连带事实 | 说明 |
+|---|---|
+| tree 可脱离 commit 存在 | `git write-tree` 产出的根 tree 在成为 commit 之前就是完整快照，可 `git diff`、可 `git ls-tree`——ThinkRail 就是这样用的 |
+| commit 的父边不包含 tree 内容 | `parent` 指向 commit；内容指针只有**自己**那一个 `tree`，父 commit 的 tree 要沿着父对象去取 |
+| 多个 commit 可共用同一个 tree | 只改 commit message 再提交时就是这样；反过来一个 commit 只有一个根 tree |
+| 浅克隆 / 部分克隆 | 你会看到一个 commit 而它的 tree 不在本地（对象缺失），要 `git cat-file` 才拉取 |
+| 子模块 | tree 里 mode `160000` 的条目存的是 gitlink（指向子模块的一个 **commit oid**），不是内容 |
+
 一句话：**tree 是「那一刻的文件快照」，commit 是「这份快照在历史中的落点」**；ThinkRail 只想要前者，VS Code 的 chat checkpoint 连前者都不要。
 
 ## 6. 对 mini-agent 的启示
@@ -231,4 +250,4 @@ gpgsig -----BEGIN PGP SIGNATURE-----
 
 ---
 
-[← 上一篇：llmwiki 数据库引擎草案](./13-llmwiki-engine-draft.md) · [目录](../README.md) · 系列（本版）完结
+[← 上一篇：llmwiki 数据库引擎草案](./13-llmwiki-engine-draft.md) · [目录](../README.md) · [下一篇：自描述、自省与自维护 →](./15-self-description-and-maintenance.md)
