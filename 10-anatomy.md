@@ -77,7 +77,7 @@ pi 的 `pi.on(事件, fn)` 与 Copilot 的 JSON hook 已在 [08](./08-communicat
 | **扩展体系** | 扩展目录 / 加载、skill、插件 | `extensions/`、`extension-catalog/`、`agent/extensions.ts` |
 | | 编排（**未接入**） | `packages/pi-dag` |
 
-**少一块**：两家的「记忆」基本都是**会话文件 + 上下文压缩**，没有独立的长期记忆写回 / 召回管道。
+**少一块**：两家都没有独立的长期记忆「写回 / 召回」管道 —— 详见 [11](./11-memory-and-prompt-cache.md)（Copilot 有 `vscode/memory` 三档 scope + 首轮注入，pi 侧是文件约定 + 扩展落盘）。
 
 ## 3. Web 应用 vs Agent 应用
 
@@ -190,4 +190,4 @@ flowchart TB
 
 ---
 
-[← 上一篇：结束条件与流式](./09-ending-and-streaming.md) · [目录](./README.md)
+[← 上一篇：结束条件与流式](./09-ending-and-streaming.md) · [目录](./README.md) · [下一篇：记忆与提示词缓存 →](./11-memory-and-prompt-cache.md)
