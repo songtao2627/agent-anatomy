@@ -119,4 +119,4 @@ transcript 文件：    完整原始消息全部还在（可回放、可搜索�
 
 ---
 
-[← 上一篇：自查闭环](./02-verification.md) · [目录](./README.md) · [下一篇：会话存储与检索 →](./04-storage-and-search.md)
+[← 上一篇：自查闭环](./02-verification.md) · [目录](../README.md) · [下一篇：会话存储与检索 →](./04-storage-and-search.md)
