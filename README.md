@@ -4,7 +4,7 @@
 
 用一个约 150 行、零依赖的 Node.js agent 作为解剖起点，对照 ThinkRail（基于 pi 引擎）与 VS Code Copilot 的源码实现，逐层拆开 agent 的：
 
-**循环 → 验收 → 上下文 → 存储 → 沙箱 → 元数据 → 编排 → 通信 → 结束条件 → 整体结构 → 记忆与提示词缓存 → llmwiki → llmwiki 数据库引擎草案 → checkpoint → 自描述与自维护 → harness 分层 → 启示与展望**
+**循环 → 验收 → 上下文 → 存储 → 沙箱 → 元数据 → 编排 → 通信 → 结束条件 → 整体结构 → 记忆与提示词缓存 → llmwiki → llmwiki 数据库引擎草案 → checkpoint → 自描述与自维护 → harness 分层 → 启示与展望 → 与微软官方教程的分工对照**
 
 每一篇都尽量做到三件事：
 
@@ -47,8 +47,9 @@
 29. 怎么做的自解释自维护？copilot 能查自己的 session 就是自解释
 30. 你会怎么给 pi 和 copilot 的 harness 分层？
 31. 对于新开发 agent 的启示和展望
+32. 微软也有一套 agent 教程吧，咱们这个和他那个对比咋样？
 
-> 注：第 6 条（记忆）见 [11](./docs/11-memory-and-prompt-cache.md)；第 21 条（llmwiki）见 [12](./docs/12-llmwiki.md)；第 23–24 条（引擎）见 [13](./docs/13-llmwiki-engine-draft.md)；第 25–28 条（checkpoint）见 [14](./docs/14-checkpoints.md)；第 29 条见 [15](./docs/15-self-description-and-maintenance.md)；第 30 条见 [16](./docs/16-harness-layers.md)；第 31 条见 [17](./docs/17-implications-and-outlook.md)；其余问题在下面各篇中有对应。
+> 注：第 6 条（记忆）见 [11](./docs/11-memory-and-prompt-cache.md)；第 21 条（llmwiki）见 [12](./docs/12-llmwiki.md)；第 23–24 条（引擎）见 [13](./docs/13-llmwiki-engine-draft.md)；第 25–28 条（checkpoint）见 [14](./docs/14-checkpoints.md)；第 29 条见 [15](./docs/15-self-description-and-maintenance.md)；第 30 条见 [16](./docs/16-harness-layers.md)；第 31 条见 [17](./docs/17-implications-and-outlook.md)；第 32 条见 [18](./docs/18-microsoft-course-comparison.md)；其余问题在下面各篇中有对应。
 
 ## 证据标记约定
 
@@ -105,6 +106,7 @@ for (let turn = 1; turn <= MAX_TURNS; turn++) {
 | [15](./docs/15-self-description-and-maintenance.md) | 自描述、自省与自维护 | 怎么做的自解释自维护？能查自己 session 算哪一种？ | 自省=读得到痕迹（Copilot 只读 SQL + skill）；自描述+自维护=spec-graph 五层闭环；校验靠门禁 |
 | [16](./docs/16-harness-layers.md) | harness 分层：七层与三条横向件 | 怎么给 pi 和 Copilot 的 harness 分层？ | 按「变更频率 + 谁拥有状态」分七层；pi 在 L4/L6 切开，Copilot 一体化；可恢复性两家各一半 |
 | [17](./docs/17-implications-and-outlook.md) | 对新开发 agent 的启示与展望 | 拆完两家，新 agent 能照抄什么？会往哪走？ | 三根硬约束（事件轴心、settled 才结束、缓存友好）；竞争点转向状态与治理 |
+| [18](./docs/18-microsoft-course-comparison.md) | 与微软 AI Agents for Beginners 的分工对照 | 微软那套教程和本系列比怎么样？ | 它教「怎么用框架搭」，本系列拆「真实产品跑起来是什么样」；不重叠，互补 |
 
 ## 术语速查
 
