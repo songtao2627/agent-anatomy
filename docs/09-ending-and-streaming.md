@@ -139,4 +139,4 @@ case "message_update": {
 
 ---
 
-[← 上一篇：协议、IPC、hook 与唤醒](./08-communication-and-wakeups.md) · [目录](./README.md) · [下一篇：五脏六腑与设计清单 →](./10-anatomy.md)
+[← 上一篇：协议、IPC、hook 与唤醒](./08-communication-and-wakeups.md) · [目录](../README.md) · [下一篇：五脏六腑与设计清单 →](./10-anatomy.md)
