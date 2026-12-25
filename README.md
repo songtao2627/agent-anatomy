@@ -39,7 +39,7 @@
 21. 有llmwiki机制吗？
 22. 如果做成云端agent,应该怎么改造
 
-> 注：第 6 条（记忆）见 [11](./11-memory-and-prompt-cache.md)；第 21 条（llmwiki）尚未展开；其余问题在下面各篇中有对应。
+> 注：第 6 条（记忆）见 [11](./docs/11-memory-and-prompt-cache.md)；第 21 条（llmwiki）尚未展开；其余问题在下面各篇中有对应。
 
 ## 证据标记约定
 
@@ -79,17 +79,17 @@ for (let turn = 1; turn <= MAX_TURNS; turn++) {
 
 | # | 篇名 | 核心问题 | 一句话结论 |
 |---|---|---|---|
-| [01](./01-core-loop.md) | 150 行循环与 harness 的边界 | agent 核心到底有多小？harness 里哪部分会随模型变强而变薄？ | 循环只有三步；harness = 能力补偿（会变薄）+ 契约环境（不会消失） |
-| [02](./02-verification.md) | 自查闭环：硬约束、软触发与浪花 | 怎么建立强约束闭环？门禁到底该不该做？ | 要不要硬拦截取决于「最后一步由谁确认」；不变量是判据不能由被检查者掌握 |
-| [03](./03-context-and-history.md) | 上下文、压缩与会话历史 | 轮数上限和压缩是什么关系？压缩会删历史吗？ | 两者共用一笔 token 预算；压缩只改 context，transcript 只追加 |
-| [04](./04-storage-and-search.md) | 会话存储、检索与云端化 | 两家怎么存会话、怎么反查？上云要改什么？ | JSONL 内存索引 vs SQLite+FTS5；上云是搬真相、索引异步化、执行加租约 |
-| [05](./05-sandbox.md) | 沙箱与隔离：本地宽容、云端硬边界 | 沙箱隔离什么？复用容器还能并发吗？ | 本地以人为最后防线；云端按任务一次性、用完即毁 |
-| [06](./06-metadata-and-idempotency.md) | 元数据、turn 与幂等 | 元数据有哪些、为什么要有？会不会重复执行？ | 元数据回答「不读全量原文就能回答的问题」；状态机类元数据不可丢 |
-| [07](./07-planning-and-orchestration.md) | 计划、子代理、DAG 与「基于 pi」 | plan 该工具化吗？ThinkRail 怎么用 pi？ | 工具化买的是「外部状态 + 协作 + 留痕」；ThinkRail 是进程内装配 + 订阅的薄宿主 |
-| [08](./08-communication-and-wakeups.md) | 协议、IPC、hook 与脚本唤醒 | 分层怎么通信？会话停了怎么被唤醒？ | 引擎 + 协议 + 客户端是行业形态；唤醒 = 会话 settle 后外部注入一条消息 |
-| [09](./09-ending-and-streaming.md) | 任务何时结束、流式还是阻塞 | 自行结束的判定细节？输出是流式吗？ | 两家都以「模型不再要工具」为自然终点；mini-agent 是阻塞式，需 SSE 才能流式 |
-| [10](./10-anatomy.md) | agent 的五脏六腑与设计清单 | 除了循环还有哪些构件？怎么判断该加什么？ | 速度 + 边界 + 状态 = 三张判据表 |
-| [11](./11-memory-and-prompt-cache.md) | 记忆与提示词缓存 | 记忆怎么进上下文？改上下文会不会毁缓存？ | 四层记忆；注入靠 PromptElement 首轮冻结，不是工具调用；断点 + 历史冻结保前缀 |
+| [01](./docs/01-core-loop.md) | 150 行循环与 harness 的边界 | agent 核心到底有多小？harness 里哪部分会随模型变强而变薄？ | 循环只有三步；harness = 能力补偿（会变薄）+ 契约环境（不会消失） |
+| [02](./docs/02-verification.md) | 自查闭环：硬约束、软触发与浪花 | 怎么建立强约束闭环？门禁到底该不该做？ | 要不要硬拦截取决于「最后一步由谁确认」；不变量是判据不能由被检查者掌握 |
+| [03](./docs/03-context-and-history.md) | 上下文、压缩与会话历史 | 轮数上限和压缩是什么关系？压缩会删历史吗？ | 两者共用一笔 token 预算；压缩只改 context，transcript 只追加 |
+| [04](./docs/04-storage-and-search.md) | 会话存储、检索与云端化 | 两家怎么存会话、怎么反查？上云要改什么？ | JSONL 内存索引 vs SQLite+FTS5；上云是搬真相、索引异步化、执行加租约 |
+| [05](./docs/05-sandbox.md) | 沙箱与隔离：本地宽容、云端硬边界 | 沙箱隔离什么？复用容器还能并发吗？ | 本地以人为最后防线；云端按任务一次性、用完即毁 |
+| [06](./docs/06-metadata-and-idempotency.md) | 元数据、turn 与幂等 | 元数据有哪些、为什么要有？会不会重复执行？ | 元数据回答「不读全量原文就能回答的问题」；状态机类元数据不可丢 |
+| [07](./docs/07-planning-and-orchestration.md) | 计划、子代理、DAG 与「基于 pi」 | plan 该工具化吗？ThinkRail 怎么用 pi？ | 工具化买的是「外部状态 + 协作 + 留痕」；ThinkRail 是进程内装配 + 订阅的薄宿主 |
+| [08](./docs/08-communication-and-wakeups.md) | 协议、IPC、hook 与脚本唤醒 | 分层怎么通信？会话停了怎么被唤醒？ | 引擎 + 协议 + 客户端是行业形态；唤醒 = 会话 settle 后外部注入一条消息 |
+| [09](./docs/09-ending-and-streaming.md) | 任务何时结束、流式还是阻塞 | 自行结束的判定细节？输出是流式吗？ | 两家都以「模型不再要工具」为自然终点；mini-agent 是阻塞式，需 SSE 才能流式 |
+| [10](./docs/10-anatomy.md) | agent 的五脏六腑与设计清单 | 除了循环还有哪些构件？怎么判断该加什么？ | 速度 + 边界 + 状态 = 三张判据表 |
+| [11](./docs/11-memory-and-prompt-cache.md) | 记忆与提示词缓存 | 记忆怎么进上下文？改上下文会不会毁缓存？ | 四层记忆；注入靠 PromptElement 首轮冻结，不是工具调用；断点 + 历史冻结保前缀 |
 
 ## 术语速查
 
@@ -97,11 +97,11 @@ for (let turn = 1; turn <= MAX_TURNS; turn++) {
 |---|---|---|
 | **workspace** | ThinkRail 的隔离单位（git worktree + 分支）；Copilot 没有这个实体 | `workspaceId` 是随机 UUID，不是 git 生成的 |
 | **session** | 一次对话 = 一个常驻 agent loop；pi 存成 `.jsonl` | sessionId 由 pi 的 SessionManager 生成（时间有序 UUIDv7 形态） |
-| **turn** | 至少三种粒度：loop turn（一次模型调用）、QA turn（一问一答）、TurnChangeSet（一次请求到 settle） | 详见 [03](./03-context-and-history.md) |
+| **turn** | 至少三种粒度：loop turn（一次模型调用）、QA turn（一问一答）、TurnChangeSet（一次请求到 settle） | 详见 [03](./docs/03-context-and-history.md) |
 | **context** | 本轮发给模型的 `messages` 数组 | 可被压缩 |
 | **transcript** | 会话的完整追加式流水账（可回放、可搜） | 压缩不动它 |
 | **compaction** | 把旧上下文换成 LLM 摘要 + 保留最近若干 token | 不等于删历史 |
-| **harness** | 循环之外的一切：工具、持久化、权限、压缩、UI… | 两条职责线，见 [01](./01-core-loop.md) |
+| **harness** | 循环之外的一切：工具、持久化、权限、压缩、UI… | 两条职责线，见 [01](./docs/01-core-loop.md) |
 | **hook** | 生命周期事件上的介入点 | pi 是同进程函数；Copilot 是外部命令 |
 | **settle** | 一轮彻底结束、会话空闲 | 空闲 ≠ 结束，可被再次唤醒 |
 
