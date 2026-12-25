@@ -4,7 +4,7 @@
 
 用一个约 150 行、零依赖的 Node.js agent 作为解剖起点，对照 ThinkRail（基于 pi 引擎）与 VS Code Copilot 的源码实现，逐层拆开 agent 的：
 
-**循环 → 验收 → 上下文 → 存储 → 沙箱 → 元数据 → 编排 → 通信 → 结束条件 → 整体结构 → 记忆与提示词缓存 → llmwiki → llmwiki 数据库引擎草案 → checkpoint**
+**循环 → 验收 → 上下文 → 存储 → 沙箱 → 元数据 → 编排 → 通信 → 结束条件 → 整体结构 → 记忆与提示词缓存 → llmwiki → llmwiki 数据库引擎草案 → checkpoint → 自描述与自维护 → harness 分层 → 启示与展望**
 
 每一篇都尽量做到三件事：
 
@@ -44,8 +44,11 @@
 26. 原理与 git 相似不？
 27. ThinkRail 和 pi 采用的是 git 快照吗？
 28. tree 对象和 commit 类似吗？tree 是不是更底层，commit 里其实有 tree？
+29. 怎么做的自解释自维护？copilot 能查自己的 session 就是自解释
+30. 你会怎么给 pi 和 copilot 的 harness 分层？
+31. 对于新开发 agent 的启示和展望
 
-> 注：第 6 条（记忆）见 [11](./docs/11-memory-and-prompt-cache.md)；第 21 条（llmwiki）见 [12](./docs/12-llmwiki.md)；第 23–24 条（引擎）见 [13](./docs/13-llmwiki-engine-draft.md)；第 25–28 条（checkpoint）见 [14](./docs/14-checkpoints.md)；其余问题在下面各篇中有对应。
+> 注：第 6 条（记忆）见 [11](./docs/11-memory-and-prompt-cache.md)；第 21 条（llmwiki）见 [12](./docs/12-llmwiki.md)；第 23–24 条（引擎）见 [13](./docs/13-llmwiki-engine-draft.md)；第 25–28 条（checkpoint）见 [14](./docs/14-checkpoints.md)；第 29 条见 [15](./docs/15-self-description-and-maintenance.md)；第 30 条见 [16](./docs/16-harness-layers.md)；第 31 条见 [17](./docs/17-implications-and-outlook.md)；其余问题在下面各篇中有对应。
 
 ## 证据标记约定
 
@@ -99,6 +102,9 @@ for (let turn = 1; turn <= MAX_TURNS; turn++) {
 | [12](./docs/12-llmwiki.md) | llmwiki：模式、引擎与企业级方案 | 两家有 llmwiki 吗？企业级缺什么？该造引擎吗？ | 两家都没内置；缺的是编译与写入治理层；PG 起步 + 自研 changeset，不自造存储格式 |
 | [13](./docs/13-llmwiki-engine-draft.md) | llmwiki 数据库引擎草案 | 引擎不做关系就过分了？怎样像发明图数据库一样发明它？ | 页/源/有类型的边/changeset/治理状态是一等公民；原生操作 propose→apply；真相层外置，引擎不调 LLM |
 | [14](./docs/14-checkpoints.md) | checkpoint：操作日志与 git 快照 | 可恢复的编辑检查点怎么做？与 git 相似不？tree 比 commit 更底层吗？ | operation log + epoch 重放（VS Code）；git tree 快照只用于 diff（ThinkRail）；commit 里是一个 tree 指针 |
+| [15](./docs/15-self-description-and-maintenance.md) | 自描述、自省与自维护 | 怎么做的自解释自维护？能查自己 session 算哪一种？ | 自省=读得到痕迹（Copilot 只读 SQL + skill）；自描述+自维护=spec-graph 五层闭环；校验靠门禁 |
+| [16](./docs/16-harness-layers.md) | harness 分层：七层与三条横向件 | 怎么给 pi 和 Copilot 的 harness 分层？ | 按「变更频率 + 谁拥有状态」分七层；pi 在 L4/L6 切开，Copilot 一体化；可恢复性两家各一半 |
+| [17](./docs/17-implications-and-outlook.md) | 对新开发 agent 的启示与展望 | 拆完两家，新 agent 能照抄什么？会往哪走？ | 三根硬约束（事件轴心、settled 才结束、缓存友好）；竞争点转向状态与治理 |
 
 ## 术语速查
 
@@ -113,6 +119,8 @@ for (let turn = 1; turn <= MAX_TURNS; turn++) {
 | **harness** | 循环之外的一切：工具、持久化、权限、压缩、UI… | 两条职责线，见 [01](./docs/01-core-loop.md) |
 | **hook** | 生命周期事件上的介入点 | pi 是同进程函数；Copilot 是外部命令 |
 | **settle** | 一轮彻底结束、会话空闲 | 空闲 ≠ 结束，可被再次唤醒 |
+| **自省 / 自描述 / 自维护** | 读得到自己的痕迹 / 读得懂 / 改完必须同步 | 三件不同的事，见 [15](./docs/15-self-description-and-maintenance.md) |
+| **epoch** | chat 编辑检查点里的时间点计数器 | 线性递增，可截断分支，不同于 commit hash |
 
 ## 来源
 
