@@ -186,4 +186,4 @@ pi-dag 的跨进程锁值得一看：
 
 ---
 
-[← 上一篇：沙箱与隔离](./05-sandbox.md) · [目录](./README.md) · [下一篇：计划、子代理与 DAG →](./07-planning-and-orchestration.md)
+[← 上一篇：沙箱与隔离](./05-sandbox.md) · [目录](../README.md) · [下一篇：计划、子代理与 DAG →](./07-planning-and-orchestration.md)
