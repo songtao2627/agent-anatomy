@@ -128,4 +128,4 @@ ThinkRail 在 `goal-and-requirements.md` 里把自己定位成 *a thin host that
 
 ---
 
-[← 目录](./README.md) · [下一篇：自查闭环 →](./02-verification.md)
+[← 目录](../README.md) · [下一篇：自查闭环 →](./02-verification.md)
